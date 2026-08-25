@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#111512" />
+    <meta name="description" content="Reforge is a private, browser-based habit and personal progress tracker." />
+    <title>Reforge - Habit Dashboard</title>
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem("reforge-static-theme") || "dark";
+      } catch (_) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#app-content">Skip to content</a>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#dashboard" aria-label="Reforge dashboard">
+          <span class="brand-mark"><i data-lucide="sparkles"></i></span>
+          <span>Reforge</span>
+        </a>
+
+        <nav class="side-nav" id="side-nav">
+          <a href="#dashboard" data-route="dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+          <span class="nav-label">Plan</span>
+          <a href="#habits" data-route="habits"><i data-lucide="repeat-2"></i><span>Habits</span></a>
+          <a href="#tasks" data-route="tasks"><i data-lucide="square-check-big"></i><span>Tasks</span></a>
+          <a href="#journal" data-route="journal"><i data-lucide="notebook-pen"></i><span>Journal</span></a>
+          <span class="nav-label">Understand</span>
+          <a href="#coach" data-route="coach"><i data-lucide="messages-square"></i><span>AI Coach</span></a>
+          <a href="#settings" data-route="settings"><i data-lucide="settings-2"></i><span>Settings</span></a>
+        </nav>
+
+        <div class="sidebar-note">
+          <i data-lucide="hard-drive"></i>
+          <span><strong>Private by default</strong><small>Data stays in this browser.</small></span>
+        </div>
+      </aside>
+
+      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+      <main class="main-column">
+        <header class="topbar">
+          <button class="icon-button mobile-only" id="menu-button" aria-label="Open navigation"><i data-lucide="menu"></i></button>
+          <button class="search-button" id="search-button"><i data-lucide="search"></i><span>Search habits and tasks</span><kbd>Ctrl K</kbd></button>
+          <span class="topbar-spacer"></span>
+          <span class="local-pill"><i data-lucide="shield-check"></i> Local edition</span>
+          <button class="icon-button" id="theme-button" aria-label="Change color theme"><i data-lucide="sun"></i></button>
+        </header>
+
+        <section id="app-content" class="app-content" tabindex="-1"></section>
+      </main>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="#dashboard" data-route="dashboard"><i data-lucide="house"></i><span>Home</span></a>
+      <a href="#tasks" data-route="tasks"><i data-lucide="square-check-big"></i><span>Tasks</span></a>
+      <a href="#habits" data-route="habits"><i data-lucide="repeat-2"></i><span>Habits</span></a>
+      <a href="#coach" data-route="coach"><i data-lucide="messages-square"></i><span>Coach</span></a>
+      <button id="mobile-more"><i data-lucide="menu"></i><span>Menu</span></button>
+    </nav>
+
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <header><h2 id="modal-title"></h2><button class="icon-button" data-close-modal aria-label="Close"><i data-lucide="x"></i></button></header>
+        <div id="modal-body"></div>
+      </section>
+    </div>
+
+    <div class="command-backdrop" id="command-backdrop" hidden>
+      <section class="command-palette" role="dialog" aria-modal="true" aria-label="Search">
+        <div class="command-input"><i data-lucide="search"></i><input id="command-input" placeholder="Search habits and tasks..." autocomplete="off" /></div>
+        <div id="command-results" class="command-results"></div>
+      </section>
+    </div>
+
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script src="https://js.puter.com/v2/"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
